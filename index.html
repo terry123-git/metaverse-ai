@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberpunk Metaverse — Neon City</title>
+  <meta name="description" content="Explore an immersive cyberpunk 3D virtual world with neon-lit skyscrapers, holographic signs, and interactive portals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌆</text></svg>" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-glitch" data-text="CYBERPUNK METAVERSE">CYBERPUNK METAVERSE</div>
+      <div class="loader-subtitle">INITIALIZING NEURAL LINK...</div>
+      <div class="loader-bar-container">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-percent" id="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- HUD Overlay -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top-left">
+      <div class="hud-label">SECTOR</div>
+      <div class="hud-value" id="hud-sector">NEO-TOKYO // DISTRICT 7</div>
+    </div>
+    <div class="hud-top-right">
+      <div class="hud-fps" id="hud-fps">60 FPS</div>
+      <div class="hud-coords" id="hud-coords">X:0 Y:0 Z:0</div>
+    </div>
+    <div class="hud-bottom-left">
+      <div class="hud-controls">
+        <span class="hud-key">WASD</span> Move
+        <span class="hud-key">Mouse</span> Look
+        <span class="hud-key">Click</span> Interact
+        <span class="hud-key">Scroll</span> Zoom
+      </div>
+    </div>
+    <div class="hud-bottom-right">
+      <div class="hud-minimap" id="hud-minimap">
+        <canvas id="minimap-canvas" width="150" height="150"></canvas>
+        <div class="minimap-label">CITY MAP</div>
+      </div>
+    </div>
+    <!-- Crosshair -->
+    <div class="hud-crosshair">
+      <div class="crosshair-ring" id="crosshair-ring"></div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div id="info-panel" class="info-panel hidden">
+    <button class="info-close" id="info-close">&times;</button>
+    <div class="info-header">
+      <div class="info-icon" id="info-icon">⬡</div>
+      <div>
+        <h2 class="info-title" id="info-title">Building Name</h2>
+        <div class="info-subtitle" id="info-subtitle">SECTOR 7 // BLOCK A</div>
+      </div>
+    </div>
+    <div class="info-divider"></div>
+    <p class="info-description" id="info-description">Description goes here...</p>
+    <div class="info-stats">
+      <div class="info-stat">
+        <div class="info-stat-label">HEIGHT</div>
+        <div class="info-stat-value" id="info-height">---</div>
+      </div>
+      <div class="info-stat">
+        <div class="info-stat-label">POWER</div>
+        <div class="info-stat-value" id="info-power">---</div>
+      </div>
+      <div class="info-stat">
+        <div class="info-stat-label">STATUS</div>
+        <div class="info-stat-value" id="info-status">ONLINE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teleport Flash -->
+  <div id="teleport-flash" class="teleport-flash"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
